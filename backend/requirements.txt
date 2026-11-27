@@ -1,0 +1,12 @@
+flask>=3.0
+flask-sock>=0.7
+flask-cors>=4.0
+numpy
+opencv-python-headless
+requests
+ultralytics>=8.3
+# Optional - only needed for pose + LSTM action recognition:
+# mediapipe
+# Optional - faster CPU inference:
+# onnxruntime
+# openvino
