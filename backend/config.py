@@ -41,7 +41,11 @@ FALLBACK_MODEL = _s("SV_FALLBACK_MODEL", "yolo11s.pt")
 IMGSZ = _i("SV_IMGSZ", 416)          # 320 = fastest, 416 = balanced, 640 = most accurate
 IOU = _f("SV_IOU", 0.7)
 DEVICE = _s("SV_DEVICE", "")         # "" = auto, "cpu", "0" (first GPU), "mps"
-
+# Person boxes come from a small separate COCO model, because the weapon model has no 'person' class.
+# Set SV_PERSON_MODEL= (empty) to turn person detection off. Skipped automatically if the main model already detects person.
+PERSON_MODEL = _s("SV_PERSON_MODEL", "yolo11n.pt")
+PERSON_IMGSZ = _i("SV_PERSON_IMGSZ", 320)
+PERSON_EVERY = max(_i("SV_PERSON_EVERY", 1), 1)   # 2 = run the person model on every 2nd frame (faster on weak CPUs)
 # ---- thresholds ------------------------------------------------------------
 GUN_CONF = _f("SV_GUN_CONF", 0.35)
 KNIFE_CONF = _f("SV_KNIFE_CONF", 0.35)
@@ -62,6 +66,8 @@ COOLDOWN_S = _i("SV_COOLDOWN_S", 30)
 ALERTS_ENABLED = _b("SV_ALERTS_ENABLED", False)
 NTFY_TOPIC = _s("SV_NTFY_TOPIC", "")
 NTFY_SERVER = _s("SV_NTFY_SERVER", "https://ntfy.sh")
+TELEGRAM_BOT_TOKEN = _s("SV_TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = _s("SV_TELEGRAM_CHAT_ID", "")
 ALERT_RETRIES = min(_i("SV_ALERT_RETRY_ATTEMPTS", 3), 5)
 
 # ---- optional action recognition (pose -> LSTM) ----------------------------
